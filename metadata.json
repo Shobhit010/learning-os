@@ -1,0 +1,6 @@
+{
+  "name": "Learning OS",
+  "description": "The ultimate full-stack cognitive command center for personal growth. Track skills node webs, syllabus courses, literature stacks, side builds, output targets, and consult with an intelligent virtual AI Coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

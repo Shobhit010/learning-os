@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Overriding Slate shades with the exact HEX and translucent RGBA of the Sleek Interface */
+  --color-slate-950: #0A0A0B;
+  --color-slate-900: rgba(255, 255, 255, 0.04);
+  --color-slate-850: rgba(255, 255, 255, 0.06);
+  --color-slate-800: rgba(255, 255, 255, 0.08);
+  --color-slate-700: rgba(255, 255, 255, 0.12);
+  --color-slate-600: rgba(255, 255, 255, 0.18);
+  
+  /* Mapping accent colors to Indigo / Violet custom range */
+  --color-violet-500: #6366F1;
+  --color-violet-600: #4F46E5;
+  --color-violet-400: #818CF8;
+}
+
+/* Base custom variables matching the Design specifications precisely */
+:root {
+  --bg: #0A0A0B;
+  --card: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #6366F1;
+  --emerald: #10B981;
+  --rose: #F43F5E;
+  --amber: #F59E0B;
+}
+
+/* Custom scrollbar configurations for a premium workspace */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 10, 11, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+body {
+  background-color: var(--bg);
+  color: #E5E7EB;
+  font-family: 'Inter', var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom classes for beautiful, modular Sleek design elements */
+.sleek-gradient-bg {
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 50%);
+}
+
+.sleek-sidebar-bg {
+  background: linear-gradient(180deg, rgba(10, 10, 11, 1) 0%, rgba(20, 20, 22, 1) 100%);
+}
+
+.sleek-logo-text {
+  background: linear-gradient(45deg, #ffffff, #9ca3af);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sleek-card-base {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.sleek-glow {
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.18);
+}
+
+.sleek-nav-active {
+  background: var(--card);
+  color: #ffffff !important;
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset;
+}
+
+.sportlight-text {
+  background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

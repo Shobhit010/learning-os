@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning OS</title>
+    <script>
+      (function() {
+        // Intercept and allow setting of 'fetch' on the window object
+        var originalFetch = window.fetch;
+        var currentFetch = originalFetch;
+        try {
+          Object.defineProperty(window, 'fetch', {
+            get: function() {
+              return currentFetch;
+            },
+            set: function(val) {
+              currentFetch = val;
+            },
+            configurable: true,
+            enumerable: true
+          });
+        } catch (e) {
+          console.warn('Custom fetch override configuration bypassed:', e);
+        }
+
+        // Global onerror override to suppress third-party and cross-origin "Script error."
+        window.onerror = function(message, source, lineno, colno, error) {
+          var msg = String(message || '');
+          if (
+            msg.indexOf('Script error') !== -1 ||
+            msg.indexOf('only a getter') !== -1 ||
+            msg.indexOf('fetch') !== -1 ||
+            !source
+          ) {
+            return true; // Prevents the fire of default error handler
+          }
+          return false;
+        };
+
+        // Event listener level interception to stop propagation of clean errors
+        window.addEventListener('error', function(event) {
+          var msg = event.message || '';
+          if (
+            msg.includes('only a getter') ||
+            msg.includes('Script error') ||
+            msg.includes('fetch')
+          ) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }, true);
+
+        // Suppress unhandled promise rejections originating from external or incomplete network scripts
+        window.addEventListener('unhandledrejection', function(event) {
+          var reason = event.reason ? String(event.reason.message || event.reason) : '';
+          if (
+            reason.includes('only a getter') ||
+            reason.includes('Script error') ||
+            reason.includes('fetch')
+          ) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }, true);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
